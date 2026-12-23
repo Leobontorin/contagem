@@ -16,7 +16,7 @@ const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta property="og:description" content="Contagem regressiva até ${esc(quando)}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0b0d">
-<link rel="stylesheet" href="../app.css">
+<link rel="stylesheet" href="../app.css?v=${Date.now()}">
 <script>window.CFG=${JSON.stringify(cfg)}</script>
 </head><body>
 <div class="glow"></div><div class="grain"></div>
@@ -31,7 +31,7 @@ const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <div class="msg" id="msg"></div>
 <div class="bar" id="barw"><i id="bar"></i></div>
 <p class="date" id="dt"></p>
-<script src="../app.js"></script>
+<script src="../app.js?v=${Date.now()}"></script>
 </body></html>`;
 const dir = path.join(__dirname, slug);
 fs.mkdirSync(dir, { recursive: true });
