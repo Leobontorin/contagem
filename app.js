@@ -12,6 +12,13 @@
   if(C.cor2)document.documentElement.style.setProperty('--ac2','#'+C.cor2.replace('#',''));
 
   var $=function(id){return document.getElementById(id)};
+  // fundo com fotos alternando (CFG.fotos = ['f1.jpg',...] relativo à pasta)
+  if(C.fotos&&C.fotos.length){
+    var bg=document.createElement('div');bg.className='bg';
+    var fs=C.fotos.map(function(src,i){var d=document.createElement('div');d.className='ph'+(i===0?' on':'');d.style.backgroundImage='url("'+src+'")';bg.appendChild(d);return d});
+    document.body.prepend(bg);document.body.classList.add('fotos');
+    var cur=0;if(fs.length>1)setInterval(function(){fs[cur].classList.remove('on');cur=(cur+1)%fs.length;fs[cur].classList.add('on')},C.intervalo||6000);
+  }
   // destaca a última palavra do título
   var w=C.titulo.trim().split(' '),last=w.pop();
   $('t').innerHTML=(w.length?esc(w.join(' '))+' ':'')+'<em>'+esc(last)+'</em>';
